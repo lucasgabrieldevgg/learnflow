@@ -870,6 +870,51 @@
     .onb-card { padding: 22px 18px; }
   }
 </style>
+<style>
+/* ═══ motion: o caminho que se desenha (assinatura própria) ═══ */
+.welcome{position:relative;overflow:clip}
+.welcome h2{font-size:clamp(42px,6.8vw,72px);line-height:1.02;letter-spacing:-.02em;max-width:14ch}
+.welcome p{font-size:18px;max-width:54ch}
+.welcome-icon svg{width:132px;height:132px}
+.lf-orb{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.lf-orb-a{width:340px;height:340px;right:-120px;top:-90px;background:var(--bg-2);opacity:.55}
+.lf-orb-b{width:190px;height:190px;left:-70px;bottom:6%;border:1.5px solid var(--border);opacity:.8}
+.welcome>*{position:relative;z-index:1}
+#mo-progress{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60;pointer-events:none}
+.btn-cta{position:relative;overflow:hidden;isolation:isolate}
+.btn-cta::before{content:"";position:absolute;inset:0;background:var(--bg-0);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform .42s cubic-bezier(.22,1,.36,1)}
+.btn-cta:hover{color:var(--accent)}
+.btn-cta:hover::before{transform:scaleX(1)}
+.btn-cta span:last-child{display:inline-block;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.btn-cta:hover span:last-child{transform:translateX(6px)}
+.feature{position:relative;overflow:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),border-color .25s;transform-style:preserve-3d;will-change:transform}
+.feature::before{content:"";position:absolute;top:0;left:0;height:3px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.22,1,.36,1)}
+.feature:hover::before{transform:scaleX(1)}
+.feature-icon{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.feature:hover .feature-icon{transform:translateY(-3px) rotate(-7deg) scale(1.14)}
+.lf-ticker{overflow:hidden;width:100%;max-width:900px;margin-top:44px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:11px 0;white-space:nowrap}
+.lf-ticker-track{display:inline-flex;will-change:transform}
+.lf-ticker span{font-family:'Fraunces',Georgia,serif;font-style:italic;font-size:16px;color:var(--text-dim);padding:0 16px}
+.lf-ticker b{color:var(--accent);font-style:normal}
+html.mo-on .mw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+html.mo-on .mw>i{display:inline-block;font-style:normal;transform:translateY(112%) rotate(3deg);animation:lf-word .95s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(250ms + var(--i)*110ms)}
+@keyframes lf-word{to{transform:translateY(0) rotate(0)}}
+html.mo-on .welcome-icon circle{transform-box:fill-box;transform-origin:center;animation:lf-node .6s cubic-bezier(.34,1.8,.64,1) both}
+html.mo-on .welcome-icon circle:nth-of-type(2){animation-delay:.75s}
+html.mo-on .welcome-icon circle:nth-of-type(3){animation-delay:1.35s}
+@keyframes lf-node{0%{transform:scale(0)}100%{transform:scale(1)}}
+html.mo-on .feature.mo-r{opacity:0;transform:translateY(38px)}
+html.mo-on .feature.mo-r.mo-in{opacity:1;transform:none;transition:opacity .65s ease var(--d,0ms),transform .8s cubic-bezier(.22,1,.36,1) var(--d,0ms),border-color .25s}
+html.mo-on .lf-ticker-track{animation:lf-tick 30s linear infinite}
+@keyframes lf-tick{to{transform:translateX(-50%)}}
+html.mo-on .onb-card.mo-pop{animation:lf-step .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes lf-step{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){
+ .lf-ticker-track,.welcome-icon circle{animation:none!important}
+ .btn-cta::before,.feature,.feature::before,.feature-icon{transition:none}
+ #mo-progress{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -935,6 +980,7 @@
         <p data-i18n="feat-4-desc">Sem login, sem servidor. Suas conversas ficam no seu dispositivo.</p>
       </div>
     </div>
+    <div class="lf-ticker" aria-hidden="true"><div class="lf-ticker-track"><span>Programação <b>·</b></span><span>Matemática <b>·</b></span><span>Inglês <b>·</b></span><span>Ciências <b>·</b></span><span>História <b>·</b></span><span>Música <b>·</b></span><span>no seu ritmo <b>·</b></span><span>do seu jeito <b>·</b></span><span>Programação <b>·</b></span><span>Matemática <b>·</b></span><span>Inglês <b>·</b></span><span>Ciências <b>·</b></span><span>História <b>·</b></span><span>Música <b>·</b></span><span>no seu ritmo <b>·</b></span><span>do seu jeito <b>·</b></span></div></div>
   </div>
 
   <!-- Onboarding -->
@@ -3589,6 +3635,56 @@ document.addEventListener('keydown', function (e) {
   if (!el || (e.key !== 'Enter' && e.key !== ' ')) return;
   e.preventDefault(); el.click();
 });
+</script>
+<script>
+/* motion: o caminho que se desenha */
+(function(){try{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ document.documentElement.classList.add('mo-on');
+ var w=document.querySelector('.welcome');
+ if(w){['lf-orb lf-orb-a','lf-orb lf-orb-b'].forEach(function(c){var o=document.createElement('div');
+   o.className=c;o.setAttribute('aria-hidden','true');w.insertBefore(o,w.firstChild);});}
+ var path=document.querySelector('.welcome-icon path');
+ if(path&&path.getTotalLength){var L=path.getTotalLength();
+  path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
+  path.getBoundingClientRect();
+  path.style.transition='stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1) .15s';
+  path.style.strokeDashoffset='0';}
+ var h=document.querySelector('.welcome h2');
+ if(h&&!h.dataset.mo){h.dataset.mo=1;var words=h.textContent.trim().split(/\s+/);
+  h.setAttribute('aria-label',words.join(' '));h.innerHTML='';
+  words.forEach(function(word,i){var m=document.createElement('span');m.className='mw';m.setAttribute('aria-hidden','true');
+   var inn=document.createElement('i');inn.style.setProperty('--i',i);inn.textContent=word;m.appendChild(inn);h.appendChild(m);
+   if(i<words.length-1)h.appendChild(document.createTextNode(' '));});}
+ var bar=document.createElement('div');bar.id='mo-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+ var ticking=false,orbs=document.querySelectorAll('.lf-orb');
+ function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
+  var max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+  if(orbs[0])orbs[0].style.transform='translateY('+(scrollY*.12)+'px)';
+  if(orbs[1])orbs[1].style.transform='translateY('+(-scrollY*.07)+'px)';});}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ var feats=[].slice.call(document.querySelectorAll('.feature'));
+ feats.forEach(function(f,i){f.classList.add('mo-r');f.style.setProperty('--d',i*110+'ms');});
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
+   if(e.isIntersecting){e.target.classList.add('mo-in');io.unobserve(e.target);}});},{threshold:.15});
+  feats.forEach(function(f){io.observe(f);});}
+ else feats.forEach(function(f){f.classList.add('mo-in');});
+ if(matchMedia('(pointer:fine)').matches){
+  feats.forEach(function(f){f.addEventListener('pointermove',function(ev){var r=f.getBoundingClientRect();
+    var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
+    f.style.transform='perspective(700px) rotateX('+(-y*5)+'deg) rotateY('+(x*6)+'deg) translateY(-3px)';});
+   f.addEventListener('pointerleave',function(){f.style.transform='';});});
+  var cta=document.querySelector('.btn-cta');
+  if(cta){cta.addEventListener('pointermove',function(ev){var r=cta.getBoundingClientRect();
+     cta.style.transform='translate('+((ev.clientX-r.left)/r.width-.5)*8+'px,'+(((ev.clientY-r.top)/r.height-.5)*6-2)+'px)';});
+   cta.addEventListener('pointerleave',function(){cta.style.transform='';});}}
+ var onb=document.querySelector('.onb-card'),scr=document.getElementById('onboardingScreen');
+ if(onb&&scr&&'MutationObserver' in window){
+  new MutationObserver(function(){if(scr.style.display!=='none'){
+   onb.classList.remove('mo-pop');void onb.offsetWidth;onb.classList.add('mo-pop');}})
+   .observe(scr,{attributes:true,attributeFilter:['style']});}
+}catch(e){}})();
 </script>
 </body>
 </html>
