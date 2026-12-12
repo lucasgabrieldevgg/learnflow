@@ -13,7 +13,13 @@
 </script>
 <title>LearnFlow — Aprenda Qualquer Coisa com IA</title>
 <meta name="description" content="Plataforma de aprendizado com IA tutora pessoal. Aprenda qualquer coisa: programação, matemática, idiomas, ciências, música e muito mais.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta name="theme-color" content="#051410">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LearnFlow">
+<meta property="og:title" content="LearnFlow — an AI tutor that changes the representation">
+<meta property="og:description" content="An AI tutor that actually teaches: when you don't get it, it changes the representation instead of repeating the same explanation.">
+<meta property="og:url" content="https://learnflow-ia.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
@@ -100,7 +106,12 @@
     border-radius: 12px;
     background: var(--accent);
     display: flex; align-items: center; justify-content: center;
-    font-size: 24px;
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 34px; height: 34px; display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .logo-icon svg { transition: transform 320ms cubic-bezier(.22,.61,.36,1); }
+    .logo:hover .logo-icon svg { transform: rotate(-6deg) scale(1.05); }
   }
   .logo h1 {
     margin: 0;
@@ -165,10 +176,8 @@
     text-align: center;
     padding: 40px 20px;
   }
-  .welcome-icon {
-    font-size: 72px;
-    margin-bottom: 16px;
-  }
+  .welcome-icon { margin-bottom: 16px; }
+  .welcome-icon svg { width: 84px; height: 84px; display: block; }
   .welcome h2 {
     font-size: 38px;
     margin: 0 0 12px;
@@ -189,7 +198,7 @@
     border: none;
     border-radius: 12px;
     background: var(--accent);
-    color: white;
+    color: #04231a;
     font-size: 16px;
     font-weight: 700;
     cursor: pointer;
@@ -218,7 +227,18 @@
     padding: 20px;
     text-align: left;
   }
-  .feature-icon { font-size: 24px; margin-bottom: 8px; }
+  .feature-icon { color: var(--accent); margin-bottom: 8px; }
+  .feature-icon svg { width: 26px; height: 26px; display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .feature { transition: transform 200ms ease, border-color 200ms ease; }
+    .feature:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .welcome > * { animation: lf-rise 520ms cubic-bezier(.22,.61,.36,1) both; }
+    .welcome > *:nth-child(2) { animation-delay: 60ms; }
+    .welcome > *:nth-child(3) { animation-delay: 120ms; }
+    .welcome > *:nth-child(4) { animation-delay: 180ms; }
+    .welcome > *:nth-child(5) { animation-delay: 240ms; }
+    @keyframes lf-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  }
   .feature h3 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
   .feature p { margin: 0; font-size: 13px; color: var(--text-dim); line-height: 1.5; }
 
@@ -830,7 +850,7 @@
 <div class="container">
   <header>
     <div class="logo" onclick="goHome()">
-      <div class="logo-icon">🎓</div>
+      <div class="logo-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 46 C24 46 24 32 34 32 C44 32 44 18 52 18" fill="none" stroke="#04231a" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="46" r="5" fill="#fbbf24"/><circle cx="34" cy="32" r="5" fill="#ffffff"/><circle cx="52" cy="18" r="5" fill="#0891b2"/></svg></div>
       <div>
         <h1>LearnFlow</h1>
         <p data-i18n="tagline">Aprenda qualquer coisa com IA</p>
@@ -855,7 +875,7 @@
 
   <!-- Welcome screen -->
   <div class="welcome" id="welcomeScreen">
-    <div class="welcome-icon">🎓</div>
+    <div class="welcome-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 46 C24 46 24 32 34 32 C44 32 44 18 52 18" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="46" r="5" fill="#fbbf24"/><circle cx="34" cy="32" r="5" fill="#ffffff"/><circle cx="52" cy="18" r="5" fill="#0891b2"/></svg></div>
     <h2 data-i18n="welcome-title">Aprenda qualquer coisa com IA</h2>
     <p data-i18n="welcome-desc">
       Sua tutora pessoal de IA. Defina o que quer aprender, escolha o nível e
@@ -869,22 +889,22 @@
 
     <div class="features">
       <div class="feature">
-        <div class="feature-icon">🧠</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg></div>
         <h3 data-i18n="feat-1-title">IA tutora personalizada</h3>
         <p data-i18n="feat-1-desc">Adapta o ensino ao seu nível e ritmo de aprendizado.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">📚</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></div>
         <h3 data-i18n="feat-2-title">Qualquer assunto</h3>
         <p data-i18n="feat-2-desc">Programação, matemática, idiomas, ciências, música e muito mais.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">⚡</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2Z"/></svg></div>
         <h3 data-i18n="feat-3-title">Ferramentas de estudo</h3>
         <p data-i18n="feat-3-desc">Resumos, quizzes, flashcards, analogias e explicações Feynman.</p>
       </div>
       <div class="feature">
-        <div class="feature-icon">🔒</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
         <h3 data-i18n="feat-4-title">100% no navegador</h3>
         <p data-i18n="feat-4-desc">Sem login, sem servidor. Suas conversas ficam no seu dispositivo.</p>
       </div>

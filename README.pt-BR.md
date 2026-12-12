@@ -1,6 +1,8 @@
 [🇺🇸 English](README.md)
 
-# LearnFlow 🎓
+# LearnFlow
+
+<p><img src="logo.svg" alt="Logo do LearnFlow" width="72" height="72"></p>
 
 [![ci](https://github.com/lucasgabrieldevgg/learnflow/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/learnflow/actions/workflows/ci.yml)
 
@@ -59,7 +61,7 @@ Tipografia de livro didático: **Fraunces** (serif) nos títulos herói, **Atkin
 npm install && npm test
 ```
 
-**38 checks** (jsdom, sem rede): i18n interpolado nos 8 idiomas, `formatMarkdown`/`escapeHtml` (HTML cru NUNCA passa), os validadores de saída da IA (erro de cota disfarçado de resposta, vazamento de raciocínio em EN/pt-BR, degeneração repetitiva — todos FLAGRADOS), cascata de endpoints sem key na URL, o backend `api/tutor.js` por leitura (env vars, limite diário, watchdogs de timeout, marcador de versão) e a **guarda anti-vibe**.
+**43 checks** (jsdom, sem rede): i18n interpolado nos 8 idiomas, `formatMarkdown`/`escapeHtml` (HTML cru NUNCA passa), os validadores de saída da IA (erro de cota disfarçado de resposta, vazamento de raciocínio em EN/pt-BR, degeneração repetitiva — todos FLAGRADOS), cascata de endpoints sem key na URL, o backend `api/tutor.js` por leitura (env vars, limite diário, watchdogs de timeout, marcador de versão) e a **guarda anti-vibe**.
 
 ## 🔒 Privacidade
 
