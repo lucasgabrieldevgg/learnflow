@@ -942,6 +942,29 @@ html.mo-on .lf-orb-b{animation:lf-drift 9s ease-in-out infinite alternate-revers
   .lf-ticker-track,.lf-orb{animation:none!important}
   .feature{opacity:1;transform:none}
 }
+
+/* ===== vida visível na primeira tela =====
+   Feedback do dono (2026-12-12): no celular a primeira tela parecia
+   parada — os orbes derivavam quase invisíveis e o caminho da logo
+   só se desenhava uma vez. Agora o caminho se redesenha em loop com
+   os nós pulsando em sequência (a assinatura viva) e os orbes têm
+   cor e amplitude de verdade. */
+html.mo-on .welcome-icon path{stroke-dasharray:64;animation:lf-caminho 4.4s ease-in-out infinite}
+@keyframes lf-caminho{0%{stroke-dashoffset:64}38%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:-64}}
+html.mo-on .welcome-icon circle{animation:lf-node .6s cubic-bezier(.34,1.8,.64,1) both,lf-pulso 2.2s ease-in-out infinite}
+html.mo-on .welcome-icon circle:nth-of-type(2){animation-delay:.75s,.35s}
+html.mo-on .welcome-icon circle:nth-of-type(3){animation-delay:1.35s,.7s}
+@keyframes lf-pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
+html.mo-on .lf-orb-a{animation-duration:5.5s}
+html.mo-on .lf-orb-b{animation-duration:7s}
+@keyframes lf-drift{from{translate:0 0}to{translate:-26px 32px}}
+.lf-orb-a{opacity:.8}
+.lf-orb-b{border-width:2.5px;border-color:var(--accent);opacity:.35}
+html.mo-on .lf-ticker-track{animation-duration:20s}
+@media(max-width:480px){html.mo-on .lf-ticker-track{animation-duration:13s}}
+@media (prefers-reduced-motion:reduce){
+  .welcome-icon path,.welcome-icon circle{animation:none!important;stroke-dashoffset:0}
+}
 @keyframes mo-fade{from{opacity:0}to{opacity:1}}
 </style>
 <noscript><style>.welcome>*{animation-play-state:running!important}</style></noscript>
