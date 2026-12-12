@@ -915,7 +915,36 @@ html.mo-on .onb-card.mo-pop{animation:lf-step .55s cubic-bezier(.22,1,.36,1) bot
  .btn-cta::before,.feature,.feature::before,.feature-icon{transition:none}
  #mo-progress{display:none}
 }
+/* ===== mobile motion fix ===== */
+.logo-icon,.btn-icon,.feature-icon svg{flex:none}
+.feature-icon svg{aspect-ratio:1}
+html:not(.mo-play) .welcome>*,html:not(.mo-play) .mw>i,
+html:not(.mo-play) .welcome-icon circle,html:not(.mo-play) .lf-ticker-track{animation-play-state:paused}
+html.mo-on .lf-orb-a{animation:lf-drift 7s ease-in-out infinite alternate}
+html.mo-on .lf-orb-b{animation:lf-drift 9s ease-in-out infinite alternate-reverse}
+@keyframes lf-drift{from{translate:0 0}to{translate:-14px 18px}}
+.btn-cta:active{color:var(--accent)}
+.btn-cta:active::before{transform:scaleX(1)}
+.btn-cta:active span:last-child{transform:translateX(6px)}
+.feature:active{transform:translateY(-3px);border-color:var(--accent)}
+.feature:active::before{transform:scaleX(1)}
+.feature:active .feature-icon{transform:translateY(-3px) rotate(-7deg) scale(1.14)}
+@media(max-width:480px){
+  .header-actions{flex-wrap:nowrap;width:100%}
+  select.lang-select{flex:1 1 auto;min-width:0}
+  .btn-icon{flex:none}
+  .lf-ticker-track{animation-duration:16s}
+  .welcome-icon svg{width:112px;height:112px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .welcome>*,.feature{animation:mo-fade .35s ease both!important}
+  .lf-ticker-track,.lf-orb{animation:none!important}
+  .feature{opacity:1;transform:none}
+}
+@keyframes mo-fade{from{opacity:0}to{opacity:1}}
 </style>
+<noscript><style>.welcome>*{animation-play-state:running!important}</style></noscript>
 </head>
 <body>
 
@@ -3640,8 +3669,11 @@ document.addEventListener('keydown', function (e) {
 <script>
 /* motion: o caminho que se desenha */
 (function(){try{
- if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('mo-play');return;}
+ var start=function(){try{
  document.documentElement.classList.add('mo-on');
+ requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){document.documentElement.classList.add('mo-play')},140);});});
+ setTimeout(function(){document.documentElement.classList.add('mo-play')},3000);
  var w=document.querySelector('.welcome');
  if(w){['lf-orb lf-orb-a','lf-orb lf-orb-b'].forEach(function(c){var o=document.createElement('div');
    o.className=c;o.setAttribute('aria-hidden','true');w.insertBefore(o,w.firstChild);});}
@@ -3651,12 +3683,15 @@ document.addEventListener('keydown', function (e) {
   path.getBoundingClientRect();
   path.style.transition='stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1) .15s';
   path.style.strokeDashoffset='0';}
- var h=document.querySelector('.welcome h2');
- if(h&&!h.dataset.mo){h.dataset.mo=1;var words=h.textContent.trim().split(/\s+/);
+ var splitTitle=function(){var h=document.querySelector('.welcome h2');
+  if(!h||h.querySelector('.mw'))return;var words=h.textContent.trim().split(/\s+/);
   h.setAttribute('aria-label',words.join(' '));h.innerHTML='';
   words.forEach(function(word,i){var m=document.createElement('span');m.className='mw';m.setAttribute('aria-hidden','true');
    var inn=document.createElement('i');inn.style.setProperty('--i',i);inn.textContent=word;m.appendChild(inn);h.appendChild(m);
-   if(i<words.length-1)h.appendChild(document.createTextNode(' '));});}
+   if(i<words.length-1)h.appendChild(document.createTextNode(' '));});};
+ splitTitle();
+ var lang=document.getElementById('langSelect');
+ if(lang)lang.addEventListener('change',function(){setTimeout(splitTitle,60);});
  var bar=document.createElement('div');bar.id='mo-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
  var ticking=false,orbs=document.querySelectorAll('.lf-orb');
  function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){ticking=false;
@@ -3668,9 +3703,11 @@ document.addEventListener('keydown', function (e) {
  var feats=[].slice.call(document.querySelectorAll('.feature'));
  feats.forEach(function(f,i){f.classList.add('mo-r');f.style.setProperty('--d',i*110+'ms');});
  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){
-   if(e.isIntersecting){e.target.classList.add('mo-in');io.unobserve(e.target);}});},{threshold:.15});
+   if(e.isIntersecting){e.target.classList.add('mo-in');io.unobserve(e.target);}});},{threshold:.05,rootMargin:'0px 0px -2% 0px'});
   feats.forEach(function(f){io.observe(f);});}
  else feats.forEach(function(f){f.classList.add('mo-in');});
+ setTimeout(function(){feats.forEach(function(f){var r=f.getBoundingClientRect();
+   if(r.top<innerHeight&&r.bottom>0)f.classList.add('mo-in');});},3000);
  if(matchMedia('(pointer:fine)').matches){
   feats.forEach(function(f){f.addEventListener('pointermove',function(ev){var r=f.getBoundingClientRect();
     var x=(ev.clientX-r.left)/r.width-.5,y=(ev.clientY-r.top)/r.height-.5;
@@ -3685,7 +3722,10 @@ document.addEventListener('keydown', function (e) {
   new MutationObserver(function(){if(scr.style.display!=='none'){
    onb.classList.remove('mo-pop');void onb.offsetWidth;onb.classList.add('mo-pop');}})
    .observe(scr,{attributes:true,attributeFilter:['style']});}
-}catch(e){}})();
+ }catch(e){document.documentElement.classList.add('mo-play');}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
+ else start();
+}catch(e){document.documentElement.classList.add('mo-play');}})();
 </script>
 </body>
 </html>
