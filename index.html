@@ -3727,5 +3727,82 @@ document.addEventListener('keydown', function (e) {
  else start();
 }catch(e){document.documentElement.classList.add('mo-play');}})();
 </script>
+<!-- galaxia sound layer: soft synthesized UI sounds, off switch included -->
+<style>
+#galaxia-sound{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:70;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:10px 14px;border-radius:999px;border:1px solid rgba(128,128,128,.45);background:rgba(20,18,16,.72);color:#f5efe4;font:600 13px/1 system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .15s ease,opacity .2s ease}
+#galaxia-sound:active{transform:scale(.96)}
+#galaxia-sound svg{flex:none;aspect-ratio:1;width:17px;height:17px;display:block}
+#galaxia-sound[aria-pressed="false"]{opacity:.62}
+#galaxia-sound[aria-pressed="false"] .gs-waves{display:none}
+#galaxia-sound[aria-pressed="true"] .gs-off{display:none}
+@media(max-width:560px){#galaxia-sound{padding:10px}#galaxia-sound span{display:none}}
+</style>
+<button id="galaxia-sound" type="button" aria-pressed="true" aria-label="Desativar sons da interface" title="Sons da interface">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="gs-waves" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="gs-waves" d="M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="gs-off" d="m16 9 6 6M22 9l-6 6"/></svg>
+<span>som</span></button>
+<script>
+/* Soft pentatonic UI sounds (WebAudio, no files). Nothing plays on load:
+   the context is created only after the first real interaction. */
+(function(){try{
+  var KEY='galaxia-sound',btn=document.getElementById('galaxia-sound');
+  var enabled=true;try{enabled=localStorage.getItem(KEY)!=='off'}catch(e){}
+  var ctx=null,master=null,lastHover=0,step=0;
+  var SCALE=[523.25,587.33,659.25,783.99,880]; /* C5 D5 E5 G5 A5 */
+  function paint(){btn.setAttribute('aria-pressed',String(enabled));
+    btn.setAttribute('aria-label',enabled?'Desativar sons da interface':'Ativar sons da interface');}
+  paint();
+  function ensure(){
+    if(!enabled)return false;
+    if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+      ctx=new AC();master=ctx.createGain();master.gain.value=.9;
+      var comp=ctx.createDynamicsCompressor();
+      comp.threshold.value=-24;comp.ratio.value=12;
+      master.connect(comp);comp.connect(ctx.destination);}
+    if(ctx.state==='suspended')ctx.resume();
+    return ctx.state==='running'||ctx.state==='interrupted';
+  }
+  function tone(freq,delay,dur,vol,type){
+    if(!ctx)return;var t=ctx.currentTime+delay;
+    var o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+    o.type=type||'sine';o.frequency.value=freq;
+    f.type='lowpass';f.frequency.value=2400;f.Q.value=.4;
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(f);f.connect(g);g.connect(master);
+    o.start(t);o.stop(t+dur+.05);
+  }
+  function hoverNote(){if(!ensure())return;
+    tone(SCALE[step++%SCALE.length],0,.22,.016,'sine');}
+  function clickNote(rich){if(!ensure())return;
+    var base=SCALE[2+((step++)%3)];
+    tone(base,0,.4,.045,'triangle');tone(base*2,0,.28,.012,'sine');
+    if(rich){tone(SCALE[3],.09,.45,.04,'triangle');tone(SCALE[4]*1.0,.18,.6,.042,'sine');}}
+  var SEL='a,button,[role="button"],input[type="submit"],.chip,.filter-btn,.feature,.card,.project';
+  var fine=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(fine)document.addEventListener('pointerover',function(e){
+    if(!enabled||!ctx)return;var now=performance.now();
+    if(now-lastHover<110)return;
+    var el=e.target.closest&&e.target.closest(SEL);
+    if(!el||el===btn||btn.contains(el))return;
+    if(el.contains(e.relatedTarget))return;
+    lastHover=now;hoverNote();
+  },{passive:true});
+  document.addEventListener('pointerdown',function(e){
+    var el=e.target.closest&&e.target.closest(SEL);
+    if(el===btn||btn.contains(e.target))return;
+    if(!enabled)return;
+    if(el){var label=(el.textContent||'').toLowerCase();
+      clickNote(/criar|entrar|começar|comecar|start|mandar|enviar|salvar|confirmar|see the|github/.test(label)||el.type==='submit');}
+    else ensure();
+  },{passive:true});
+  document.addEventListener('keydown',function(){if(enabled)ensure();},{passive:true});
+  btn.addEventListener('click',function(){
+    enabled=!enabled;
+    try{localStorage.setItem(KEY,enabled?'on':'off')}catch(e){}
+    paint();if(enabled)clickNote(true);
+  });
+}catch(e){}})();
+</script>
 </body>
 </html>
