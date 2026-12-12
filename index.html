@@ -900,13 +900,10 @@
 html.mo-on .mw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
 html.mo-on .mw>i{display:inline-block;font-style:normal;transform:translateY(112%) rotate(3deg);animation:lf-word .95s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(250ms + var(--i)*110ms)}
 @keyframes lf-word{to{transform:translateY(0) rotate(0)}}
-html.mo-on .welcome-icon circle{transform-box:fill-box;transform-origin:center;animation:lf-node .6s cubic-bezier(.34,1.8,.64,1) both}
-html.mo-on .welcome-icon circle:nth-of-type(2){animation-delay:.75s}
-html.mo-on .welcome-icon circle:nth-of-type(3){animation-delay:1.35s}
 @keyframes lf-node{0%{transform:scale(0)}100%{transform:scale(1)}}
 html.mo-on .feature.mo-r{opacity:0;transform:translateY(38px)}
 html.mo-on .feature.mo-r.mo-in{opacity:1;transform:none;transition:opacity .65s ease var(--d,0ms),transform .8s cubic-bezier(.22,1,.36,1) var(--d,0ms),border-color .25s}
-html.mo-on .lf-ticker-track{animation:lf-tick 30s linear infinite}
+.lf-ticker-track{animation:lf-tick 30s linear infinite}
 @keyframes lf-tick{to{transform:translateX(-50%)}}
 html.mo-on .onb-card.mo-pop{animation:lf-step .55s cubic-bezier(.22,1,.36,1) both}
 @keyframes lf-step{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
@@ -918,10 +915,8 @@ html.mo-on .onb-card.mo-pop{animation:lf-step .55s cubic-bezier(.22,1,.36,1) bot
 /* ===== mobile motion fix ===== */
 .logo-icon,.btn-icon,.feature-icon svg{flex:none}
 .feature-icon svg{aspect-ratio:1}
-html:not(.mo-play) .welcome>*,html:not(.mo-play) .mw>i,
-html:not(.mo-play) .welcome-icon circle,html:not(.mo-play) .lf-ticker-track{animation-play-state:paused}
-html.mo-on .lf-orb-a{animation:lf-drift 7s ease-in-out infinite alternate}
-html.mo-on .lf-orb-b{animation:lf-drift 9s ease-in-out infinite alternate-reverse}
+.lf-orb-a{animation:lf-drift 7s ease-in-out infinite alternate}
+.lf-orb-b{animation:lf-drift 9s ease-in-out infinite alternate-reverse}
 @keyframes lf-drift{from{translate:0 0}to{translate:-14px 18px}}
 .btn-cta:active{color:var(--accent)}
 .btn-cta:active::before{transform:scaleX(1)}
@@ -949,25 +944,33 @@ html.mo-on .lf-orb-b{animation:lf-drift 9s ease-in-out infinite alternate-revers
    só se desenhava uma vez. Agora o caminho se redesenha em loop com
    os nós pulsando em sequência (a assinatura viva) e os orbes têm
    cor e amplitude de verdade. */
-html.mo-on .welcome-icon path{stroke-dasharray:64;animation:lf-caminho 4.4s ease-in-out infinite}
+.welcome-icon path{stroke-dasharray:64;animation:lf-caminho 4.4s ease-in-out infinite}
 @keyframes lf-caminho{0%{stroke-dashoffset:64}38%,78%{stroke-dashoffset:0}100%{stroke-dashoffset:-64}}
-html.mo-on .welcome-icon circle{animation:lf-node .6s cubic-bezier(.34,1.8,.64,1) both,lf-pulso 2.2s ease-in-out infinite}
-html.mo-on .welcome-icon circle:nth-of-type(2){animation-delay:.75s,.35s}
-html.mo-on .welcome-icon circle:nth-of-type(3){animation-delay:1.35s,.7s}
+.welcome-icon circle{transform-box:fill-box;transform-origin:center;animation:lf-node .6s cubic-bezier(.34,1.8,.64,1) both,lf-pulso 2.2s ease-in-out infinite}
+.welcome-icon circle:nth-of-type(2){animation-delay:.75s,.35s}
+.welcome-icon circle:nth-of-type(3){animation-delay:1.35s,.7s}
 @keyframes lf-pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
-html.mo-on .lf-orb-a{animation-duration:5.5s}
-html.mo-on .lf-orb-b{animation-duration:7s}
+.lf-orb-a{animation-duration:5.5s}
+.lf-orb-b{animation-duration:7s}
 @keyframes lf-drift{from{translate:0 0}to{translate:-26px 32px}}
 .lf-orb-a{opacity:.8}
 .lf-orb-b{border-width:2.5px;border-color:var(--accent);opacity:.35}
-html.mo-on .lf-ticker-track{animation-duration:20s}
-@media(max-width:480px){html.mo-on .lf-ticker-track{animation-duration:13s}}
+.lf-ticker-track{animation-duration:20s}
+@media(max-width:480px){.lf-ticker-track{animation-duration:13s}}
 @media (prefers-reduced-motion:reduce){
   .welcome-icon path,.welcome-icon circle{animation:none!important;stroke-dashoffset:0}
 }
 @keyframes mo-fade{from{opacity:0}to{opacity:1}}
+/* ===== causa raiz (2026-12-12): nenhum loop depende de classe JS =====
+   O gate que pausava animações até o JS adicionar uma classe (rAF/timer)
+   foi removido: no webview do celular o timer/rAF pode nunca disparar e
+   a primeira tela congelava. Loops rodam só com CSS; entrance usa os
+   animation-delay que já existiam. prefers-reduced-motion continua
+   desligando os loops nas regras acima. */
+@media (prefers-reduced-motion: no-preference){
+.lf-ticker-track,.lf-orb-a,.lf-orb-b,.welcome-icon path,.welcome-icon circle{animation-play-state:running}
+}
 </style>
-<noscript><style>.welcome>*{animation-play-state:running!important}</style></noscript>
 </head>
 <body>
 
@@ -999,6 +1002,7 @@ html.mo-on .lf-ticker-track{animation-duration:20s}
 
   <!-- Welcome screen -->
   <div class="welcome" id="welcomeScreen">
+    <div class="lf-orb lf-orb-a" aria-hidden="true"></div><div class="lf-orb lf-orb-b" aria-hidden="true"></div>
     <div class="welcome-icon"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 46 C24 46 24 32 34 32 C44 32 44 18 52 18" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="46" r="5" fill="#fbbf24"/><circle cx="34" cy="32" r="5" fill="#ffffff"/><circle cx="52" cy="18" r="5" fill="#0891b2"/></svg></div>
     <h2 data-i18n="welcome-title">Aprenda qualquer coisa com IA</h2>
     <p data-i18n="welcome-desc">
@@ -3692,20 +3696,10 @@ document.addEventListener('keydown', function (e) {
 <script>
 /* motion: o caminho que se desenha */
 (function(){try{
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('mo-play');return;}
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var start=function(){try{
  document.documentElement.classList.add('mo-on');
- requestAnimationFrame(function(){requestAnimationFrame(function(){setTimeout(function(){document.documentElement.classList.add('mo-play')},140);});});
- setTimeout(function(){document.documentElement.classList.add('mo-play')},3000);
- var w=document.querySelector('.welcome');
- if(w){['lf-orb lf-orb-a','lf-orb lf-orb-b'].forEach(function(c){var o=document.createElement('div');
-   o.className=c;o.setAttribute('aria-hidden','true');w.insertBefore(o,w.firstChild);});}
- var path=document.querySelector('.welcome-icon path');
- if(path&&path.getTotalLength){var L=path.getTotalLength();
-  path.style.strokeDasharray=L;path.style.strokeDashoffset=L;
-  path.getBoundingClientRect();
-  path.style.transition='stroke-dashoffset 1.5s cubic-bezier(.4,0,.2,1) .15s';
-  path.style.strokeDashoffset='0';}
+ /* orbs + welcome-icon loops are static HTML + pure CSS: no JS gate */
  var splitTitle=function(){var h=document.querySelector('.welcome h2');
   if(!h||h.querySelector('.mw'))return;var words=h.textContent.trim().split(/\s+/);
   h.setAttribute('aria-label',words.join(' '));h.innerHTML='';
@@ -3745,10 +3739,10 @@ document.addEventListener('keydown', function (e) {
   new MutationObserver(function(){if(scr.style.display!=='none'){
    onb.classList.remove('mo-pop');void onb.offsetWidth;onb.classList.add('mo-pop');}})
    .observe(scr,{attributes:true,attributeFilter:['style']});}
- }catch(e){document.documentElement.classList.add('mo-play');}};
+ }catch(e){}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);
  else start();
-}catch(e){document.documentElement.classList.add('mo-play');}})();
+}catch(e){}})();
 </script>
 <!-- galaxia sound layer: soft synthesized UI sounds, off switch included -->
 <style>
