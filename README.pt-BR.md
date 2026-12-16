@@ -4,7 +4,7 @@
 
 <p><img src="logo.svg" alt="Logo do LearnFlow" width="72" height="72"></p>
 
-[![ci](https://github.com/lucasgabrieldevgg/learnflow/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/learnflow/actions/workflows/ci.yml)
+[![ci](https://github.com/lucsdevgg/learnflow/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/learnflow/actions/workflows/ci.yml)
 
 **Uma tutora de IA que ensina de verdade — muda a representação quando você não entende, em vez de repetir a mesma explicação.**
 
