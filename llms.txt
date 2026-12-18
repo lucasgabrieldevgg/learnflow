@@ -1,0 +1,8 @@
+# LearnFlow
+
+> An AI tutor that changes the representation when the student does not understand, instead of repeating the same explanation: interest-profile analogies, prerequisite ladder, Socratic hints, exam mode, study tools (summary, quiz, flashcards) and 8 interface languages. Free, no account; the conversation and profile stay in the browser.
+
+## Links
+- [App](https://learnflow-lucsdevgg.vercel.app/)
+- [Privacy](https://learnflow-lucsdevgg.vercel.app/privacy.html)
+- [Source code](https://github.com/lucsdevgg/learnflow)
